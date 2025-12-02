@@ -3,7 +3,7 @@
 #include <cstdlib> 
 #include <vector>
 
-class CommandProcess
+class CommandProcessor
 {
     private:
         std::vector<customCommand> customCommandList;

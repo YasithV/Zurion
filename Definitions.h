@@ -16,3 +16,4 @@ struct customDirectory
     std::string s_Directory;
     std::string s_originalDirectory;
 };
+

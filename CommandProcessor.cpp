@@ -1,16 +1,16 @@
-#include <CommandProcess.h>
+#include <CommandProcessor.h>
 
-int CommandProcess::handleEmptyCommand()
+int CommandProcessor::handleEmptyCommand()
 {
     return CONTINUE_TO_NEXT_LINE;
 }
 
-int CommandProcess::handleQuitCommand()
+int CommandProcessor::handleQuitCommand()
 {
     return EXIT;
 }
 
-int CommandProcess::handleCommand(std::string s_Command)
+int CommandProcessor::handleCommand(std::string s_Command)
 {
     if (s_Command == "\n")
     {
@@ -25,13 +25,13 @@ int CommandProcess::handleCommand(std::string s_Command)
     return handleGenericCommands(s_Command);
 }
 
-int CommandProcess::handleGenericCommands(std::string s_Command)
+int CommandProcessor::handleGenericCommands(std::string s_Command)
 {
     system(s_Command.c_str());
     return CONTINUE_TO_NEXT_LINE;
 }
 
-int CommandProcess::handleCustomCommands(std::string s_Command)
+int CommandProcessor::handleCustomCommands(std::string s_Command)
 {
     system(s_Command.c_str());
     return CONTINUE_TO_NEXT_LINE;
