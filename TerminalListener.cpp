@@ -1,6 +1,6 @@
-#include <TerminalListen.h>
+#include <TerminalListener.h>
 
-void TerminalListen::enableRawMode(termios& orig) {
+void TerminalListener::enableRawMode(termios& orig) {
     termios raw = orig;
     raw.c_lflag &= ~(ICANON | ECHO); // Disable line buffering and echo
     raw.c_cc[VMIN] = 1;
@@ -8,21 +8,21 @@ void TerminalListen::enableRawMode(termios& orig) {
     tcsetattr(STDIN_FILENO, TCSANOW, &raw);
 }
 
-void TerminalListen::disableRawMode(const termios& orig) 
+void TerminalListener::disableRawMode(const termios& orig) 
 {
     tcsetattr(STDIN_FILENO, TCSANOW, &orig);
 }
 
-void TerminalListen::clearLine() 
+void TerminalListener::clearLine() 
 {
     std::cout << "\33[2K\r"; // Clear entire line and return cursor to start
 }
 
-int TerminalListen::listenToInput()
+int TerminalListener::listenToInput()
 {
     bool b;
-    CommandInput commandinput;
-    commandinput.printInputCommandLine();
+    CommandReader CommandReader;
+    CommandReader.printInputCommandLine();
     termios orig;
     tcgetattr(STDIN_FILENO, &orig);
     enableRawMode(orig);
@@ -48,14 +48,14 @@ int TerminalListen::listenToInput()
                         commandHistoryIndex--;
                         s_command = commandHistory[commandHistoryIndex];
                         clearLine();
-                        commandinput.printInputCommandLine();
+                        CommandReader.printInputCommandLine();
                         std::cout << s_command << std::flush;
                     } else if (!commandHistory.empty() && commandHistoryIndex == -1) 
                     {
                         commandHistoryIndex = commandHistory.size() - 1;
                         s_command = commandHistory[commandHistoryIndex];
                         clearLine();
-                        commandinput.printInputCommandLine();
+                        CommandReader.printInputCommandLine();
                         std::cout << s_command << std::flush;
                     }
                 }
@@ -67,14 +67,14 @@ int TerminalListen::listenToInput()
             // if (!s_command.empty()) 
             // {
                 commandHistory.push_back(s_command);
-                commandinput.handleInputCommand(b, s_command);
+                CommandReader.handleInputCommand(b, s_command);
                 if (!b)
                 {
                     break;
                 }
                 s_command.clear();
                 commandHistoryIndex = -1;
-                commandinput.printInputCommandLine();
+                CommandReader.printInputCommandLine();
             // }
         } 
         else 

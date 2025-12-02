@@ -1,10 +1,10 @@
 #include <iostream>
 #include <StartPage.h>
-#include <TerminalListen.h>
+#include <TerminalListener.h>
 int main()
 {
     StartPage startPage;
-    TerminalListen termialListen;
+    TerminalListener termialListen;
     startPage.printHeader();
     termialListen.listenToInput();
     return 0;

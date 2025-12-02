@@ -1,7 +1,7 @@
 #include <iostream>
 #include <Util.h>
 
-class CommandInput
+class CommandReader
 {
     private:
         std::string s_command;

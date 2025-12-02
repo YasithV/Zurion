@@ -3,9 +3,9 @@
 #include <string>
 #include <termios.h>
 #include <unistd.h>
-#include <CommandInput.h>
+#include <CommandReader.h>
 
-class TerminalListen
+class TerminalListener
 {
     private:
         std::vector<std::string> commandHistory;
